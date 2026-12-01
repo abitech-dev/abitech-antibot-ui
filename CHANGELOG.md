@@ -1,5 +1,11 @@
 # @abitechdev/antibot
 
+## 0.1.1
+
+### Patch Changes
+
+- 0e5563b: El README se muestra en npmjs.com; la 0.1.0 se aprobó en espera y npm no lo cargó.
+
 ## 0.1.0
 
 ### Minor Changes
