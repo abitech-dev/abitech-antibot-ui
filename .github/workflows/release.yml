@@ -37,7 +37,7 @@ jobs:
       - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           github-token: ${{ github.token }}
-          version-script: npm run version
+          version-script: npm run version-packages
           publish-script: npm run release
           commit-message: "chore(release): versionar el paquete"
           pr-title: "chore(release): versionar el paquete"
