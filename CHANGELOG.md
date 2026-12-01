@@ -1,5 +1,11 @@
 # @abitechdev/antibot
 
+## 0.1.2
+
+### Patch Changes
+
+- dcb2ec9: Las imágenes y los enlaces del README se ven en npmjs.com.
+
 ## 0.1.1
 
 ### Patch Changes
