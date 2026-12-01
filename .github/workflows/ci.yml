@@ -1,0 +1,83 @@
+name: Integración continua
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  paquete:
+    name: Paquete (secretos, dependencias y archivo publicado)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Sin secretos en el historial.
+      - name: Buscar secretos
+        run: |
+          archivo=gitleaks_${GITLEAKS}_linux_x64.tar.gz
+          curl -fsSLO --retry 5 --retry-all-errors "https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS/$archivo"
+          echo "$GITLEAKS_SHA256  $archivo" | sha256sum -c
+          tar -xzf "$archivo" gitleaks
+          ./gitleaks git --redact --no-banner
+
+      - name: Auditar dependencias
+        run: npm audit --audit-level=high
+
+      # Lo que descarga npm, sin pruebas ni instrucciones de IA.
+      - name: Revisar el archivo publicado
+        run: |
+          npm run build
+          npm pack --dry-run --json | jq -r '.[0].files[].path' > contenido.txt
+          for requerido in dist/index.js dist/index.d.ts README.md LICENSE; do
+            grep -qx "$requerido" contenido.txt || { echo "Falta $requerido"; exit 1; }
+          done
+          if grep -E '^(test|src|docs|\.claude)/|CLAUDE\.md$' contenido.txt; then
+            echo "El paquete lleva carpetas de desarrollo"; exit 1
+          fi
+
+  pruebas:
+    name: Node ${{ matrix.node }} (Biome, tipos y pruebas en Chromium)
+    needs: paquete
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      # La Node mínima de engines y la LTS más reciente.
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
