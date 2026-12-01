@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/imagenes/logo-oscuro.svg">
-    <img alt="AntiBot para cualquier frontend" src="docs/imagenes/logo-claro.svg" height="80">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/imagenes/logo-oscuro.svg">
+    <img alt="AntiBot para cualquier frontend" src="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/imagenes/logo-claro.svg" height="80">
   </picture>
 </p>
 
@@ -13,19 +13,19 @@
   <a href="https://www.npmjs.com/package/@abitechdev/antibot"><img alt="Versión en npm" src="https://img.shields.io/npm/v/@abitechdev/antibot?style=flat&color=1c6ccc&label=npm"></a>
   <a href="https://github.com/abitech-dev/abitech-antibot-ui/actions/workflows/ci.yml"><img alt="Integración continua" src="https://img.shields.io/github/actions/workflow/status/abitech-dev/abitech-antibot-ui/ci.yml?branch=main&style=flat&label=integraci%C3%B3n%20continua"></a>
   <img alt="Web Component para cualquier frontend" src="https://img.shields.io/badge/web_component-cualquier%20frontend-29abe0?style=flat&logo=webcomponentsdotorg&logoColor=white">
-  <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-2ea043?style=flat"></a>
+  <a href="https://github.com/abitech-dev/abitech-antibot-ui/blob/main/LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-2ea043?style=flat"></a>
 </p>
 
 <p align="center">
   <a href="#inicio-rápido">Inicio rápido</a> &nbsp;|&nbsp;
   <a href="#uso">Uso</a> &nbsp;|&nbsp;
   <a href="#documentación">Documentación</a> &nbsp;|&nbsp;
-  <a href="README.en.md">English</a>
+  <a href="https://github.com/abitech-dev/abitech-antibot-ui/blob/main/README.en.md">English</a>
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/flujo-dark.svg">
-  <img alt="El elemento muestra el desafío del proveedor, recibe el token y lo envía con el formulario al servidor, que lo valida con el paquete de su framework" src="docs/diagramas/flujo.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/diagramas/flujo-dark.svg">
+  <img alt="El elemento muestra el desafío del proveedor, recibe el token y lo envía con el formulario al servidor, que lo valida con el paquete de su framework" src="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/diagramas/flujo.svg">
 </picture>
 
 Pone Cloudflare Turnstile o Google reCAPTCHA en un formulario con una sola
@@ -38,26 +38,26 @@ formulario y el servidor lo valida con `abitechdev/antibot-laravel` o
 <table>
   <tr>
     <td width="50%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/iconos/proveedores-dark.svg"><img alt="Proveedores" src="docs/iconos/proveedores.svg" width="28"></picture><br><strong>Una etiqueta, tres proveedores</strong><br>Turnstile, reCAPTCHA v2 y v3 con el mismo elemento; cambia el atributo <code>provider</code>.
+      <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/proveedores-dark.svg"><img alt="Proveedores" src="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/proveedores.svg" width="28"></picture><br><strong>Una etiqueta, tres proveedores</strong><br>Turnstile, reCAPTCHA v2 y v3 con el mismo elemento; cambia el atributo <code>provider</code>.
     </td>
     <td width="50%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/iconos/frameworks-dark.svg"><img alt="Frameworks" src="docs/iconos/frameworks.svg" width="28"></picture><br><strong>Cualquier frontend</strong><br>Es un Web Component: funciona igual en React, Vue, Angular, Astro y HTML.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/iconos/formulario-dark.svg"><img alt="Formulario" src="docs/iconos/formulario.svg" width="28"></picture><br><strong>Viaja con el formulario</strong><br>El token se envía en <code>cf-turnstile-response</code>, una sola vez, sin código extra.
-    </td>
-    <td width="50%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/iconos/eventos-dark.svg"><img alt="Eventos" src="docs/iconos/eventos.svg" width="28"></picture><br><strong>Eventos y reset</strong><br><code>antibot-token</code>, <code>antibot-expired</code> y <code>reset()</code> para formularios por JSON.
+      <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/frameworks-dark.svg"><img alt="Frameworks" src="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/frameworks.svg" width="28"></picture><br><strong>Cualquier frontend</strong><br>Es un Web Component: funciona igual en React, Vue, Angular, Astro y HTML.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/iconos/ligero-dark.svg"><img alt="Ligero" src="docs/iconos/ligero.svg" width="28"></picture><br><strong>Sin dependencias</strong><br>Carga el script del proveedor una sola vez y no falla al importarse en SSR.
+      <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/formulario-dark.svg"><img alt="Formulario" src="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/formulario.svg" width="28"></picture><br><strong>Viaja con el formulario</strong><br>El token se envía en <code>cf-turnstile-response</code>, una sola vez, sin código extra.
     </td>
     <td width="50%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/iconos/pruebas-dark.svg"><img alt="Pruebas" src="docs/iconos/pruebas.svg" width="28"></picture><br><strong>Probado en Chromium</strong><br>Las pruebas corren en un navegador real, con dobles de cada proveedor.
+      <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/eventos-dark.svg"><img alt="Eventos" src="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/eventos.svg" width="28"></picture><br><strong>Eventos y reset</strong><br><code>antibot-token</code>, <code>antibot-expired</code> y <code>reset()</code> para formularios por JSON.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/ligero-dark.svg"><img alt="Ligero" src="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/ligero.svg" width="28"></picture><br><strong>Sin dependencias</strong><br>Carga el script del proveedor una sola vez y no falla al importarse en SSR.
+    </td>
+    <td width="50%" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/pruebas-dark.svg"><img alt="Pruebas" src="https://raw.githubusercontent.com/abitech-dev/abitech-antibot-ui/main/docs/iconos/pruebas.svg" width="28"></picture><br><strong>Probado en Chromium</strong><br>Las pruebas corren en un navegador real, con dobles de cada proveedor.
     </td>
   </tr>
 </table>
@@ -114,20 +114,20 @@ Cada token sirve una vez: tras enviarlo, `elemento.reset()` pide otro.
 
 ## Documentación
 
-| Quiero…                                     | Documento                                               |
-| ------------------------------------------- | ------------------------------------------------------- |
-| Usarlo en React, Vue, Angular, Astro o HTML | [frameworks.md](docs/frameworks.md)                     |
-| Ver atributos, eventos y la CSP             | [referencia.md](docs/referencia.md)                     |
-| Saber por qué se publica así                | [ADR 0001](docs/decisiones/0001-ramas-y-publicacion.md) |
-| Ver los cambios por versión                 | [CHANGELOG.md](CHANGELOG.md)                            |
+| Quiero…                                     | Documento                                                                                                           |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Usarlo en React, Vue, Angular, Astro o HTML | [frameworks.md](https://github.com/abitech-dev/abitech-antibot-ui/blob/main/docs/frameworks.md)                     |
+| Ver atributos, eventos y la CSP             | [referencia.md](https://github.com/abitech-dev/abitech-antibot-ui/blob/main/docs/referencia.md)                     |
+| Saber por qué se publica así                | [ADR 0001](https://github.com/abitech-dev/abitech-antibot-ui/blob/main/docs/decisiones/0001-ramas-y-publicacion.md) |
+| Ver los cambios por versión                 | [CHANGELOG.md](https://github.com/abitech-dev/abitech-antibot-ui/blob/main/CHANGELOG.md)                            |
 
 ## Contribuir
 
 Los pasos y lo que revisa la integración continua están en
-[CONTRIBUTING.md](CONTRIBUTING.md). Para reportar una vulnerabilidad, sigue
-[SECURITY.md](SECURITY.md).
+[CONTRIBUTING.md](https://github.com/abitech-dev/abitech-antibot-ui/blob/main/CONTRIBUTING.md). Para reportar una vulnerabilidad, sigue
+[SECURITY.md](https://github.com/abitech-dev/abitech-antibot-ui/blob/main/SECURITY.md).
 
 ## Licencia
 
 Copyright © 2026 ABItech Perú. Licencia MIT, cuyo texto figura en
-[LICENSE](LICENSE).
+[LICENSE](https://github.com/abitech-dev/abitech-antibot-ui/blob/main/LICENSE).
