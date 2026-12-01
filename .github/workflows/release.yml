@@ -36,10 +36,9 @@ jobs:
       # Con changesets pendientes abre el PR; sin ellos, publica la versión.
       - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          version: npm run version
-          publish: npm run release
-          commit: "chore(release): versionar el paquete"
-          title: "chore(release): versionar el paquete"
-          createGithubReleases: true
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+          github-token: ${{ github.token }}
+          version-script: npm run version
+          publish-script: npm run release
+          commit-message: "chore(release): versionar el paquete"
+          pr-title: "chore(release): versionar el paquete"
+          create-github-releases: true
