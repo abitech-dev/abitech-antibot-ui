@@ -1,0 +1,60 @@
+{
+  "name": "@abitechdev/antibot",
+  "version": "0.0.0",
+  "description": "Web Component que muestra Turnstile o reCAPTCHA en cualquier frontend y envía el token con el formulario",
+  "license": "MIT",
+  "author": "Abimael Fernandez",
+  "homepage": "https://github.com/abitech-dev/abitech-antibot-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abitech-dev/abitech-antibot-ui.git"
+  },
+  "bugs": "https://github.com/abitech-dev/abitech-antibot-ui/issues",
+  "keywords": [
+    "antibot",
+    "captcha",
+    "turnstile",
+    "cloudflare",
+    "recaptcha",
+    "web-component",
+    "custom-element",
+    "forms"
+  ],
+  "type": "module",
+  "sideEffects": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "biome check .",
+    "format": "biome check --write .",
+    "verify": "npm run check && npm run typecheck && npm run build && npm test",
+    "changeset": "changeset",
+    "version": "changeset version && npm install --package-lock-only",
+    "release": "npm run build && changeset publish"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.7",
+    "@changesets/cli": "3.0.3",
+    "@vitest/browser-playwright": "5.1.0",
+    "playwright": "1.65.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}
