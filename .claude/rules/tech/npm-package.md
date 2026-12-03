@@ -59,3 +59,21 @@ verificable.
    con un canal privado y `CODE_OF_CONDUCT` en un proyecto abierto.
 7. **Soporte.** La CI prueba la versión mínima de Node de `engines` y la
    LTS más reciente; ampliar el rango exige probar los dos extremos.
+
+## Trampas
+
+1. **El *trusted publisher* se configura en un paquete que ya existe.**
+   La primera vez se publica a mano una versión de arranque
+   (`npm pkg set version=0.0.1-arranque.0`, luego
+   `npm publish --tag arranque --provenance=false`), se configura el
+   *trusted publisher* y la CI publica la versión real. Después, en la
+   versión real se fija `latest` (`npm dist-tag add`) y se despublica la
+   de arranque.
+2. **Sin «Allow npm publish» la CI solo deja la versión en espera.** El
+   *trusted publisher* permite por defecto `npm stage publish`, y la
+   versión queda en «Staged Packages» hasta aprobarla a mano.
+3. **`version` es un script reservado.** `npm version` lo ejecuta solo; el
+   de changesets se llama `version-packages`. El sufijo `-stage` también
+   está reservado.
+4. **En WSL, `npm login` y `npm publish` no abren el navegador.** Con
+   `BROWSER=true` esperan, y el enlace se abre a mano en Windows.
